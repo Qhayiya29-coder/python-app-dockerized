@@ -1,0 +1,68 @@
+Docker Hub Repository URL:
+
+https://hub.docker.com/r/applefarm1/calculator_app
+
+Your Docker Hub Username: applefarm1
+Repository Name: calculator_app
+
+COMPLETE DOCKER HUB SETUP INSTRUCTIONS:
+
+STEP 1: Create Docker Hub Account
+- Go to https://hub.docker.com/
+- Click "Sign Up" if you don't have an account
+- Fill in your details and verify your email
+- Remember your username - you'll need it for the repository URL
+
+STEP 2: Create Repository on Docker Hub
+- Log in to Docker Hub (username: applefarm1)
+- Click on your profile icon (top right) and select "Repositories"
+- Click the "Create Repository" button
+- Repository Name: calculator_app
+- Description: "Simple Python Calculator Application"
+- Visibility: Choose Public or Private
+- Click "Create"
+
+STEP 3: Build Your Docker Image Locally
+- Open terminal/command prompt in the calculator_docker directory
+- Run: docker build -t calculator-app ./
+- Wait for the build to complete
+- Verify with: docker images (you should see calculator-app listed)
+
+STEP 4: Tag Your Image for Docker Hub
+- Your Docker Hub username: applefarm1
+- Run this command:
+  docker tag calculator-app applefarm1/calculator_app
+- This tags your local image for your Docker Hub repository
+
+STEP 5: Login to Docker Hub
+- Run: docker login
+- Enter your Docker Hub username: applefarm1
+- Enter your Docker Hub password (or access token)
+- You should see "Login Succeeded"
+
+STEP 6: Push Image to Docker Hub
+- Run this command:
+  docker push applefarm1/calculator_app
+- Wait for the upload to complete
+- You'll see progress as layers are pushed
+- This uploads your image to your Docker Hub repository
+
+STEP 7: Verify on Docker Hub
+- Go to: https://hub.docker.com/r/applefarm1/calculator_app
+- You should see your repository with the pushed image
+- Check that your image appears in the Tags section
+
+STEP 8: Test Your Published Image
+- Pull and run from Docker Hub:
+  docker pull applefarm1/calculator_app
+  docker run -i applefarm1/calculator_app
+- This tests that your published image works correctly
+
+NOTES:
+- The -i flag is REQUIRED when running: docker run -i calculator-app
+- Your Docker Hub username is case-sensitive
+- Public repositories are free; private repositories may require a paid plan
+- After pushing, anyone can pull and run: docker pull applefarm1/calculator_app
+- Your repository URL: https://hub.docker.com/r/applefarm1/calculator_app
+- Your username: applefarm1
+
